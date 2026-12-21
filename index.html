@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMISI NEW YEAR 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ font-family:Arial,sans-serif;color:#fff;
+ background:radial-gradient(circle at top,#28634b,#09271f 75%);
+ padding:20px;overflow:hidden
+}
+.card{
+ width:100%;max-width:520px;text-align:center;
+ padding:42px 20px;border:1px solid #bda15b;
+ border-radius:24px;
+ background:linear-gradient(145deg,#174735,#09271f);
+ box-shadow:0 15px 60px #0008
+}
+.logo{font-size:45px}
+h1{font-size:30px;color:#f5d98a;margin:15px 0 5px}
+.subtitle{letter-spacing:4px;font-size:12px;color:#d9c68c}
+.line{height:1px;background:#bda15b;margin:28px 0}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.unit{
+ background:#ffffff12;border:1px solid #ffffff25;
+ border-radius:13px;padding:17px 4px
+}
+.number{font-size:clamp(25px,7vw,38px);font-weight:bold;color:#ffdf91}
+.label{font-size:10px;letter-spacing:1px;margin-top:8px;color:#d8d8d8}
+.message{font-size:20px;color:#f5d98a;margin-top:25px}
+.footer{font-size:12px;color:#c9d9ce;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="logo">🎄✨</div>
+ <h1>SAMISI NEW YEAR</h1>
+ <div class="subtitle">WELCOME 2027</div>
+ <div class="line"></div>
+ <div class="timer">
+  <div class="unit"><div class="number" id="days">00</div><div class="label">KUN</div></div>
+  <div class="unit"><div class="number" id="hours">00</div><div class="label">SOAT</div></div>
+  <div class="unit"><div class="number" id="minutes">00</div><div class="label">DAQIQA</div></div>
+  <div class="unit"><div class="number" id="seconds">00</div><div class="label">SONIYA</div></div>
+ </div>
+ <div class="message" id="message">YANGI YILGA OZ QOLDI!</div>
+ <div class="line"></div>
+ <div class="footer">
+  SAMARQAND IQTISODIYOT VA SERVIS INSTITUTI<br>
+  <b>SAMISI YOSHLARI</b> | 2027
+ </div>
+</div>
+<script>
+const target = new Date("2027-01-01T00:00:00+05:00").getTime();
+function update(){
+ let diff = Math.max(0,target-Date.now());
+ let d=Math.floor(diff/86400000);
+ let h=Math.floor(diff%86400000/3600000);
+ let m=Math.floor(diff%3600000/60000);
+ let s=Math.floor(diff%60000/1000);
+ document.getElementById("days").textContent=String(d).padStart(2,"0");
+ document.getElementById("hours").textContent=String(h).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+ if(diff===0)document.getElementById("message").textContent="🎉 YANGI YIL MUBORAK!";
+}
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>
